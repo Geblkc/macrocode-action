@@ -1,0 +1,38 @@
+{
+  "name": "macrocode-action",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MacroCode Review — AI pull request review GitHub Action (BYOK, no server, no telemetry)",
+  "license": "GPL-2.0-only",
+  "homepage": "https://github.com/Geblkc/macrocode-action",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Geblkc/macrocode-action.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^4.1.11",
+    "yaml": "^2.9.1"
+  }
+}

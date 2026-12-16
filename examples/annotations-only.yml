@@ -1,0 +1,22 @@
+# Annotations only: works with a read-only token, ideal for forks and for
+# repositories that do not want the action to comment on pull requests.
+name: review-annotations
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  macrocode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Geblkc/macrocode-action@v1
+        with:
+          api-key: ${{ secrets.OPENROUTER_API_KEY }}
+          provider: openrouter
+          comment-mode: annotations
+          fail-on: high
+          paths: src/**, lib/**
+          ignore: '**/*.lock,**/generated/**'

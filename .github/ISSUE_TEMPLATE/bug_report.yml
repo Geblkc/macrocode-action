@@ -1,0 +1,51 @@
+name: Bug report
+description: Something in the action does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please remove API keys, tokens and private code from logs before pasting them.
+  - type: input
+    id: version
+    attributes:
+      label: Action version
+      description: The ref you use, for example `Geblkc/macrocode-action@v1` or a commit SHA.
+      placeholder: v1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: provider
+    attributes:
+      label: Provider
+      options:
+        - anthropic
+        - openai
+        - openrouter
+        - deepseek
+        - xai
+        - gemini
+        - custom
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Workflow snippet
+      description: The relevant `uses:` step, with secrets replaced by placeholders.
+      render: yaml
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the relevant log lines. Remove secrets first.
+    validations:
+      required: true

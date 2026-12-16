@@ -1,0 +1,85 @@
+name: 'MacroCode Review'
+description: 'AI pull request review with your own model and key: inline findings, no server, no telemetry.'
+author: 'Gökhan Efe Balıkçı'
+
+branding:
+  icon: 'message-square'
+  color: 'blue'
+
+inputs:
+  api-key:
+    description: 'API key for the selected provider. Pass it from a repository secret.'
+    required: true
+  provider:
+    description: 'Model provider: anthropic, openai, openrouter, deepseek, xai, gemini or custom.'
+    required: false
+    default: 'anthropic'
+  model:
+    description: 'Model id. Defaults to a sensible model for the selected provider.'
+    required: false
+  base-url:
+    description: 'Base URL for an OpenAI-compatible endpoint. Required when provider is custom.'
+    required: false
+  github-token:
+    description: 'Token used to read the pull request and post the review.'
+    required: false
+    default: ${{ github.token }}
+  fail-on:
+    description: 'Fail the job when a finding at this severity or higher is reported: none, low, medium, high or critical.'
+    required: false
+    default: 'high'
+  severity-threshold:
+    description: 'Lowest severity to report: info, low, medium, high or critical.'
+    required: false
+    default: 'low'
+  comment-mode:
+    description: 'How findings are published: review (inline review), comment (single comment), annotations (job annotations only) or none.'
+    required: false
+    default: 'review'
+  review-language:
+    description: 'Language for finding titles and bodies, written as an English language name.'
+    required: false
+    default: 'English'
+  paths:
+    description: 'Comma or newline separated globs to include. Defaults to every changed file.'
+    required: false
+  ignore:
+    description: 'Comma or newline separated globs to exclude, e.g. "**/*.lock,**/dist/**".'
+    required: false
+    default: '**/*.lock,**/package-lock.json,**/yarn.lock,**/pnpm-lock.yaml,**/dist/**,**/vendor/**,**/node_modules/**'
+  max-findings:
+    description: 'Maximum number of findings to report.'
+    required: false
+    default: '25'
+  max-files:
+    description: 'Maximum number of changed files to review.'
+    required: false
+    default: '50'
+  max-diff-kb:
+    description: 'Maximum diff size in kilobytes, after filtering.'
+    required: false
+    default: '300'
+  skip-if-reviewed:
+    description: 'Skip when this exact commit has already been reviewed.'
+    required: false
+    default: 'true'
+  dry-run:
+    description: 'Run the review but do not post comments or reviews.'
+    required: false
+    default: 'false'
+
+outputs:
+  findings:
+    description: 'Number of validated findings.'
+  blocking:
+    description: 'true when the fail-on threshold was reached.'
+  review-url:
+    description: 'URL of the posted review or comment, when one was created.'
+  usage-tokens:
+    description: 'Total input and output tokens reported by the provider.'
+  skipped:
+    description: 'Reason the review was skipped, if it was skipped.'
+
+runs:
+  using: 'node24'
+  main: 'dist/index.js'

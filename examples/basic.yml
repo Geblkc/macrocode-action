@@ -1,0 +1,20 @@
+# Copy this file to .github/workflows/review.yml in your repository.
+name: review
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  macrocode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Geblkc/macrocode-action@v1
+        with:
+          api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          provider: anthropic
+          model: claude-sonnet-4-5
+          fail-on: high

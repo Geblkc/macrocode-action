@@ -1,0 +1,47 @@
+name: self-test
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: self-test-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    name: Review this pull request
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Check for the self-test key
+        id: key
+        env:
+          KEY: ${{ secrets.MACROCODE_TEST_KEY }}
+        run: |
+          if [ -n "$KEY" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::MACROCODE_TEST_KEY is not configured; skipping the live self-test."
+          fi
+
+      - name: Run MacroCode Review (dry run)
+        if: steps.key.outputs.available == 'true'
+        uses: ./
+        with:
+          api-key: ${{ secrets.MACROCODE_TEST_KEY }}
+          provider: anthropic
+          comment-mode: annotations
+          dry-run: true
+          fail-on: none
+          max-files: 20
+          max-diff-kb: 120
