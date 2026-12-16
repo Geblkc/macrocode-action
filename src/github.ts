@@ -46,9 +46,14 @@ export class GitHubError extends Error {
 
   constructor(
     message: string,
-    options: { status?: number; retryable?: boolean; retryAfterMs?: number } = {},
+    options: {
+      status?: number;
+      retryable?: boolean;
+      retryAfterMs?: number;
+      cause?: unknown;
+    } = {},
   ) {
-    super(message);
+    super(message, { cause: options.cause });
     this.name = 'GitHubError';
     this.status = options.status ?? 0;
     this.retryable = options.retryable ?? false;
@@ -94,7 +99,10 @@ export class GitHubClient {
           });
         } catch (error) {
           const message = error instanceof Error ? error.message : String(error);
-          throw new GitHubError(`GitHub request failed: ${message}`, { retryable: true });
+          throw new GitHubError(`GitHub request failed: ${message}`, {
+            retryable: true,
+            cause: error,
+          });
         }
 
         if (!response.ok) {

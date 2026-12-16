@@ -35,9 +35,10 @@ export class ProviderError extends Error {
       retryable?: boolean;
       retryAfterMs?: number;
       upstreamBody?: string;
+      cause?: unknown;
     } = {},
   ) {
-    super(message);
+    super(message, { cause: options.cause });
     this.name = 'ProviderError';
     this.status = options.status ?? 0;
     this.retryable = options.retryable ?? false;

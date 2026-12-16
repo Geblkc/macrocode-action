@@ -40,7 +40,9 @@ export function getContext(env: NodeJS.ProcessEnv = process.env): PullRequestCon
     payload = JSON.parse(readFileSync(eventPath, 'utf8')) as EventPayload;
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`Could not read the event payload at ${eventPath}: ${message}`);
+    throw new Error(`Could not read the event payload at ${eventPath}: ${message}`, {
+      cause: error,
+    });
   }
 
   const prNumber =

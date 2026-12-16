@@ -20,7 +20,10 @@ export async function postJson<T>(
     response = await fetch(url, init);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    throw new ProviderError(`${label} request failed: ${message}`, { retryable: true });
+    throw new ProviderError(`${label} request failed: ${message}`, {
+      retryable: true,
+      cause: error,
+    });
   }
 
   if (!response.ok) {

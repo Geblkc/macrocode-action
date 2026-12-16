@@ -92,7 +92,9 @@ function getContext(env = process.env) {
     payload = JSON.parse((0, import_node_fs2.readFileSync)(eventPath, "utf8"));
   } catch (error2) {
     const message = error2 instanceof Error ? error2.message : String(error2);
-    throw new Error(`Could not read the event payload at ${eventPath}: ${message}`);
+    throw new Error(`Could not read the event payload at ${eventPath}: ${message}`, {
+      cause: error2
+    });
   }
   const prNumber = payload.pull_request?.number ?? (payload.issue?.pull_request ? payload.issue.number : void 0) ?? payload.number;
   if (!prNumber) {
@@ -696,7 +698,7 @@ var ProviderError = class extends Error {
   retryAfterMs;
   upstreamBody;
   constructor(message, options = {}) {
-    super(message);
+    super(message, { cause: options.cause });
     this.name = "ProviderError";
     this.status = options.status ?? 0;
     this.retryable = options.retryable ?? false;
@@ -717,7 +719,10 @@ async function postJson(label, url, init) {
     response = await fetch(url, init);
   } catch (error2) {
     const message = error2 instanceof Error ? error2.message : String(error2);
-    throw new ProviderError(`${label} request failed: ${message}`, { retryable: true });
+    throw new ProviderError(`${label} request failed: ${message}`, {
+      retryable: true,
+      cause: error2
+    });
   }
   if (!response.ok) {
     const body = truncate(await response.text().catch(() => ""));
@@ -1009,7 +1014,7 @@ var GitHubError = class extends Error {
   retryable;
   retryAfterMs;
   constructor(message, options = {}) {
-    super(message);
+    super(message, { cause: options.cause });
     this.name = "GitHubError";
     this.status = options.status ?? 0;
     this.retryable = options.retryable ?? false;
@@ -1042,7 +1047,10 @@ var GitHubClient = class {
           });
         } catch (error2) {
           const message = error2 instanceof Error ? error2.message : String(error2);
-          throw new GitHubError(`GitHub request failed: ${message}`, { retryable: true });
+          throw new GitHubError(`GitHub request failed: ${message}`, {
+            retryable: true,
+            cause: error2
+          });
         }
         if (!response.ok) {
           const text = (await response.text().catch(() => "")).replace(/\s+/g, " ").slice(0, 600);
