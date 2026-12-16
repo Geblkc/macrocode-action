@@ -14,6 +14,11 @@ updates:
       minor-and-patch:
         patterns: ['*']
         update-types: ['minor', 'patch']
+    ignore:
+      # TypeScript 7 degrades Dependabot's peer resolution ("Error while updating
+      # peer dependency"); upgrade it manually and in its own pull request.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
     directory: /
