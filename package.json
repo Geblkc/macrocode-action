@@ -1,6 +1,6 @@
 {
   "name": "macrocode-action",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "MacroCode Review — AI pull request review GitHub Action (BYOK, no server, no telemetry)",
   "license": "GPL-2.0-only",
